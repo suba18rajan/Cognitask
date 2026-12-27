@@ -1,0 +1,30 @@
+dialog {
+  width: min(520px, calc(100vw - 24px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--text);
+  box-shadow: 0 20px 50px rgb(15 20 40 / 25%);
+}
+
+dialog::backdrop {
+  background: rgb(15 20 40 / 45%);
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+h2 {
+  overflow-wrap: anywhere;
+}
+
+.body {
+  padding: 20px;
+}

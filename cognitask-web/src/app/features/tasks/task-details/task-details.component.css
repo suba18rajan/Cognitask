@@ -1,0 +1,15 @@
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.badges {
+  display: flex;
+  gap: 8px;
+}
+
+.description {
+  white-space: pre-wrap;
+}

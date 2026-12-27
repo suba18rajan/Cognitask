@@ -1,0 +1,52 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Projects</h1>
+    <button type="button" class="btn btn-primary" (click)="editing.set(null)">+ New project</button>
+  </div>
+
+  @if (error(); as message) {
+    <app-alert [message]="message" [retryable]="true" (retry)="load(page())" />
+  }
+
+  @if (loading()) {
+    <app-spinner label="Loading projects…" />
+  } @else {
+    @if (result(); as data) {
+      @if (data.items.length) {
+        <div class="grid">
+          @for (project of data.items; track project.id) {
+            <article class="card project">
+              <h2><a [routerLink]="['/projects', project.id]">{{ project.name }}</a></h2>
+              <p class="muted description">{{ project.description || 'No description' }}</p>
+              <p class="muted date">Created {{ project.createdAt | utcDate | date: 'mediumDate' }}</p>
+              <div class="actions">
+                <a class="btn btn-sm" [routerLink]="['/projects', project.id]">View</a>
+                <button type="button" class="btn btn-sm" (click)="editing.set(project)">Edit</button>
+                <button type="button" class="btn btn-sm btn-text-danger" (click)="deleting.set(project)">Delete</button>
+              </div>
+            </article>
+          }
+        </div>
+        <app-pagination [page]="data.pageNumber" [totalPages]="data.totalPages" [totalCount]="data.totalCount" (pageChange)="load($event)" />
+      } @else {
+        <app-empty-state heading="No projects yet" message="Create a project to start adding tasks.">
+          <button type="button" class="btn btn-primary" (click)="editing.set(null)">Create a project</button>
+        </app-empty-state>
+      }
+    }
+  }
+</div>
+
+@if (editing() !== undefined) {
+  <app-project-form [project]="editing() ?? null" (saved)="onSaved()" (closed)="editing.set(undefined)" />
+}
+
+@if (deleting(); as project) {
+  <app-confirm-dialog
+    heading="Delete project?"
+    [message]="'“' + project.name + '” and all of its tasks will be permanently deleted.'"
+    [busy]="deleteBusy()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="deleting.set(null)"
+  />
+}

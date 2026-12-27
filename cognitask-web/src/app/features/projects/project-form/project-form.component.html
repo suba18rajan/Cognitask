@@ -1,0 +1,28 @@
+<app-modal [heading]="project() ? 'Edit project' : 'New project'" (closed)="closed.emit()">
+  @if (error(); as message) {
+    <app-alert [message]="message" />
+  }
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="projectName">Name</label>
+      <input id="projectName" class="control" formControlName="name" />
+      @if (fieldError(form.controls.name, 'Name'); as message) {
+        <span class="field-error">{{ message }}</span>
+      }
+    </div>
+    <div class="field">
+      <label for="projectDescription">Description (optional)</label>
+      <textarea id="projectDescription" class="control" rows="4" formControlName="description"></textarea>
+      <span class="muted counter">{{ form.controls.description.value.length }} / 1000</span>
+      @if (fieldError(form.controls.description, 'Description'); as message) {
+        <span class="field-error">{{ message }}</span>
+      }
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn" (click)="closed.emit()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : 'Save project' }}
+      </button>
+    </div>
+  </form>
+</app-modal>

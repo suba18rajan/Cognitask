@@ -1,0 +1,32 @@
+<div class="auth-page">
+  <div class="card auth-card">
+    <h1>Sign in to Cognitask</h1>
+    <p class="muted intro">Manage your projects and tasks.</p>
+
+    @if (error(); as message) {
+      <app-alert [message]="message" />
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" class="control" formControlName="email" autocomplete="email" />
+        @if (fieldError(form.controls.email, 'Email'); as message) {
+          <span class="field-error">{{ message }}</span>
+        }
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" type="password" class="control" formControlName="password" autocomplete="current-password" />
+        @if (fieldError(form.controls.password, 'Password'); as message) {
+          <span class="field-error">{{ message }}</span>
+        }
+      </div>
+      <button type="submit" class="btn btn-primary submit" [disabled]="submitting()">
+        {{ submitting() ? 'Signing in…' : 'Sign in' }}
+      </button>
+    </form>
+
+    <p class="switch">New here? <a routerLink="/register">Create an account</a></p>
+  </div>
+</div>
