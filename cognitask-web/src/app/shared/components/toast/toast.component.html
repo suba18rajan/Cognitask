@@ -1,0 +1,8 @@
+<div class="toasts" aria-live="polite">
+  @for (item of service.notifications(); track item.id) {
+    <div class="toast" [class.error]="item.type === 'error'">
+      <span>{{ item.message }}</span>
+      <button type="button" aria-label="Dismiss" (click)="service.dismiss(item.id)">✕</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,9 @@
+<app-modal [heading]="heading()" (closed)="cancelled.emit()">
+  <p>{{ message() }}</p>
+  <div class="form-actions">
+    <button type="button" class="btn" (click)="cancelled.emit()">Cancel</button>
+    <button type="button" class="btn btn-danger" [disabled]="busy()" (click)="confirmed.emit()">
+      {{ busy() ? 'Deleting…' : 'Delete' }}
+    </button>
+  </div>
+</app-modal>

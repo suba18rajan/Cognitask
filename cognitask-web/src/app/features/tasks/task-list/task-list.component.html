@@ -1,0 +1,27 @@
+<div class="page">
+  <div class="page-header">
+    <h1>All tasks</h1>
+    @if (projects().length) {
+      <select class="control project-select" [formControl]="selected" aria-label="Project">
+        <option value="">All projects</option>
+        @for (project of projects(); track project.id) {
+          <option [value]="project.id">{{ project.name }}</option>
+        }
+      </select>
+    }
+  </div>
+
+  @if (error(); as message) {
+    <app-alert [message]="message" [retryable]="true" (retry)="load()" />
+  }
+
+  @if (loading()) {
+    <app-spinner label="Loading projects…" />
+  } @else if (projects().length) {
+    <app-task-panel [projectId]="selected.value || null" [projects]="projects()" />
+  } @else if (!error()) {
+    <app-empty-state heading="No projects yet" message="Tasks belong to a project, so create one first.">
+      <a class="btn btn-primary" routerLink="/projects">Go to projects</a>
+    </app-empty-state>
+  }
+</div>

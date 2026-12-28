@@ -1,0 +1,35 @@
+<div class="shell">
+  <aside class="sidebar" [class.open]="menuOpen()">
+    <a class="brand" routerLink="/dashboard" (click)="menuOpen.set(false)">Cognitask</a>
+    <nav>
+      @for (link of links; track link.path) {
+        <a [routerLink]="link.path" routerLinkActive="active" (click)="menuOpen.set(false)">{{ link.label }}</a>
+      }
+    </nav>
+  </aside>
+
+  @if (menuOpen()) {
+    <button type="button" class="overlay" aria-label="Close menu" (click)="menuOpen.set(false)"></button>
+  }
+
+  <div class="main">
+    <header class="topbar">
+      <button type="button" class="btn btn-sm menu-button" aria-label="Open menu" (click)="menuOpen.set(true)">☰</button>
+      <div class="spacer"></div>
+      @if (user(); as current) {
+        <div class="user">
+          <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+          <div class="user-text">
+            <strong>{{ current.firstName }} {{ current.lastName }}</strong>
+            <span class="muted">{{ current.email }} · {{ current.role }}</span>
+          </div>
+        </div>
+      }
+      <button type="button" class="btn btn-sm" [disabled]="loggingOut()" (click)="logout()">Log out</button>
+    </header>
+
+    <main>
+      <router-outlet />
+    </main>
+  </div>
+</div>

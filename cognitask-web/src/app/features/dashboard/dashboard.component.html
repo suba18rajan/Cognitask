@@ -1,0 +1,76 @@
+<div class="page">
+  <div class="page-header">
+    <div>
+      <h1>Dashboard</h1>
+      @if (user(); as current) {
+        <p class="muted">Welcome back, {{ current.firstName }}.</p>
+      }
+    </div>
+    <button type="button" class="btn" [disabled]="loading()" (click)="load(true)">Refresh</button>
+  </div>
+
+  @if (error(); as message) {
+    <app-alert [message]="message" [retryable]="true" (retry)="load(true)" />
+  }
+
+  @if (loading()) {
+    <app-spinner label="Loading your dashboard…" />
+  } @else if (data()) {
+    <section class="stats" aria-label="Summary">
+      <app-stat-card label="Total projects" [value]="stats().projects" />
+      <app-stat-card label="Total tasks" [value]="stats().tasks" />
+      <app-stat-card label="Pending tasks" tone="warning" [value]="stats().pending" />
+      <app-stat-card label="Completed tasks" tone="success" [value]="stats().completed" />
+    </section>
+
+    <section class="card">
+      <div class="progress-text">
+        <strong>{{ stats().percent }}% complete</strong>
+        <span class="muted">{{ stats().inProgress }} in progress</span>
+      </div>
+      <progress max="100" [value]="stats().percent" aria-label="Completed tasks"></progress>
+    </section>
+
+    <div class="columns">
+      <section class="card">
+        <div class="page-header">
+          <h2>Recent projects</h2>
+          <a routerLink="/projects">View all</a>
+        </div>
+        @if (recentProjects().length) {
+          <ul>
+            @for (project of recentProjects(); track project.id) {
+              <li>
+                <a [routerLink]="['/projects', project.id]">{{ project.name }}</a>
+                <span class="muted">{{ project.createdAt | utcDate | date: 'mediumDate' }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <app-empty-state heading="No projects yet">
+            <a class="btn btn-primary" routerLink="/projects">Create a project</a>
+          </app-empty-state>
+        }
+      </section>
+
+      <section class="card">
+        <div class="page-header">
+          <h2>Recent tasks</h2>
+          <a routerLink="/tasks">View all</a>
+        </div>
+        @if (recentTasks().length) {
+          <ul>
+            @for (task of recentTasks(); track task.id) {
+              <li>
+                <a [routerLink]="['/projects', task.projectId]">{{ task.title }}</a>
+                <span class="badge" [class]="'status-' + task.status">{{ statusLabels[task.status] }}</span>
+              </li>
+            }
+          </ul>
+        } @else {
+          <app-empty-state heading="No tasks yet" message="Tasks you add to projects appear here." />
+        }
+      </section>
+    </div>
+  }
+</div>

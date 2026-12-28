@@ -1,0 +1,55 @@
+<table>
+  <thead>
+    <tr>
+      <th>Title</th>
+      @if (projectNames()) {
+        <th>Project</th>
+      }
+      <th>Status</th>
+      <th>Priority</th>
+      <th>Created</th>
+      <th><span class="sr-only">Actions</span></th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (task of tasks(); track task.id) {
+      <tr>
+        <td data-label="Title">
+          <button type="button" class="link" (click)="view.emit(task)">{{ task.title }}</button>
+        </td>
+        @if (projectNames(); as names) {
+          <td data-label="Project">{{ names.get(task.projectId) }}</td>
+        }
+        <td data-label="Status">
+          <select
+            [class]="'pill status-' + task.status"
+            [attr.aria-label]="'Status of ' + task.title"
+            [disabled]="busyIds().has(task.id)"
+            (change)="onStatus(task, $event)"
+          >
+            @for (status of statuses; track status) {
+              <option [value]="status" [selected]="status === task.status">{{ statusLabels[status] }}</option>
+            }
+          </select>
+        </td>
+        <td data-label="Priority">
+          <select
+            [class]="'pill priority-' + task.priority"
+            [attr.aria-label]="'Priority of ' + task.title"
+            [disabled]="busyIds().has(task.id)"
+            (change)="onPriority(task, $event)"
+          >
+            @for (priority of priorities; track priority) {
+              <option [value]="priority" [selected]="priority === task.priority">{{ priorityLabels[priority] }}</option>
+            }
+          </select>
+        </td>
+        <td data-label="Created">{{ task.createdAt | utcDate | date: 'mediumDate' }}</td>
+        <td class="actions">
+          <button type="button" class="btn btn-sm" (click)="edit.emit(task)">Edit</button>
+          <button type="button" class="btn btn-sm btn-text-danger" (click)="remove.emit(task)">Delete</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

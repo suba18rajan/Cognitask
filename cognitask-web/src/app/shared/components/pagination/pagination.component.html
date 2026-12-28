@@ -1,0 +1,13 @@
+@if (totalPages() > 1) {
+  <nav class="pagination" aria-label="Pagination">
+    <span class="muted">Page {{ page() }} of {{ totalPages() }} · {{ totalCount() }} items</span>
+    <div class="buttons">
+      <button type="button" class="btn btn-sm" [disabled]="page() <= 1" (click)="pageChange.emit(page() - 1)">
+        Previous
+      </button>
+      <button type="button" class="btn btn-sm" [disabled]="page() >= totalPages()" (click)="pageChange.emit(page() + 1)">
+        Next
+      </button>
+    </div>
+  </nav>
+}

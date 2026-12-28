@@ -1,0 +1,67 @@
+<section class="card">
+  <div class="page-header">
+    <h2>Tasks</h2>
+    <button type="button" class="btn btn-primary" [disabled]="!projects().length" (click)="editing.set(null)">
+      + New task
+    </button>
+  </div>
+
+  <form class="filters" [formGroup]="filters" (ngSubmit)="page.set(1)">
+    <input type="search" class="control" formControlName="search" placeholder="Search title or description" aria-label="Search tasks" />
+    <select class="control" formControlName="status" aria-label="Filter by status">
+      <option [ngValue]="null">All statuses</option>
+      @for (status of statuses; track status) {
+        <option [ngValue]="status">{{ statusLabels[status] }}</option>
+      }
+    </select>
+    <select class="control" formControlName="priority" aria-label="Filter by priority">
+      <option [ngValue]="null">All priorities</option>
+      @for (priority of priorities; track priority) {
+        <option [ngValue]="priority">{{ priorityLabels[priority] }}</option>
+      }
+    </select>
+    <button type="button" class="btn" (click)="clearFilters()">Clear</button>
+  </form>
+
+  @if (error(); as message) {
+    <app-alert [message]="message" [retryable]="true" (retry)="reload()" />
+  }
+
+  @if (loading()) {
+    <app-spinner label="Loading tasks…" />
+  } @else if (visible().length) {
+    <app-task-table
+      [tasks]="visible()"
+      [projectNames]="projectNames()"
+      [busyIds]="busyIds()"
+      (view)="viewingId.set($event.id)"
+      (edit)="editing.set($event)"
+      (remove)="deleting.set($event)"
+      (statusChange)="changeStatus($event)"
+      (priorityChange)="changePriority($event)"
+    />
+    <app-pagination [page]="currentPage()" [totalPages]="totalPages()" [totalCount]="filtered().length" (pageChange)="page.set($event)" />
+  } @else if (tasks().length) {
+    <app-empty-state heading="No matching tasks" message="Change or clear the filters." />
+  } @else if (!error()) {
+    <app-empty-state heading="No tasks yet" message="Add your first task to get started." />
+  }
+</section>
+
+@if (editing() !== undefined) {
+  <app-task-form [task]="editing() ?? null" [projects]="projects()" [projectId]="projectId()" (closed)="onFormClosed($event)" />
+}
+
+@if (viewingId(); as id) {
+  <app-task-details [taskId]="id" (closed)="viewingId.set(null)" />
+}
+
+@if (deleting(); as task) {
+  <app-confirm-dialog
+    heading="Delete task?"
+    [message]="'“' + task.title + '” will be permanently deleted.'"
+    [busy]="deleteBusy()"
+    (confirmed)="confirmDelete()"
+    (cancelled)="deleting.set(null)"
+  />
+}

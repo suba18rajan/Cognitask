@@ -1,0 +1,42 @@
+<div class="page">
+  <a routerLink="/projects">← All projects</a>
+
+  @if (error(); as message) {
+    <app-alert [message]="message" />
+  }
+
+  @if (loading()) {
+    <app-spinner label="Loading project…" />
+  } @else {
+    @if (project(); as current) {
+      <section class="card summary">
+        <div class="page-header">
+          <h1>{{ current.name }}</h1>
+          <div class="actions">
+            <button type="button" class="btn" (click)="editing.set(true)">Edit</button>
+            <button type="button" class="btn btn-text-danger" (click)="confirmingDelete.set(true)">Delete</button>
+          </div>
+        </div>
+        <p class="description">{{ current.description || 'No description' }}</p>
+        <p class="muted">
+          Created {{ current.createdAt | utcDate | date: 'medium' }} · Updated {{ current.updatedAt | utcDate | date: 'medium' }}
+        </p>
+      </section>
+
+      <app-task-panel [projectId]="current.id" [projects]="[current]" />
+
+      @if (editing()) {
+        <app-project-form [project]="current" (saved)="onSaved($event)" (closed)="editing.set(false)" />
+      }
+      @if (confirmingDelete()) {
+        <app-confirm-dialog
+          heading="Delete project?"
+          [message]="'“' + current.name + '” and all of its tasks will be permanently deleted.'"
+          [busy]="deleteBusy()"
+          (confirmed)="confirmDelete()"
+          (cancelled)="confirmingDelete.set(false)"
+        />
+      }
+    }
+  }
+</div>

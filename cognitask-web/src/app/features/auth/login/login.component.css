@@ -1,0 +1,24 @@
+.auth-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 20px;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  padding: 28px;
+}
+
+.intro {
+  margin: 4px 0 20px;
+}
+
+.submit {
+  width: 100%;
+}
+
+.switch {
+  margin-top: 16px;
+  text-align: center;
+}
