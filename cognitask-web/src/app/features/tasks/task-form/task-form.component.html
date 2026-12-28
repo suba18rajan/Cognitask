@@ -1,0 +1,60 @@
+<app-modal [heading]="task() ? 'Edit task' : 'New task'" (closed)="close()">
+  @if (error(); as message) {
+    <app-alert [message]="message" />
+  }
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    @if (!task() && !projectId()) {
+      <div class="field">
+        <label for="taskProject">Project</label>
+        <select id="taskProject" class="control" formControlName="projectId">
+          @for (project of projects(); track project.id) {
+            <option [value]="project.id">{{ project.name }}</option>
+          }
+        </select>
+        @if (fieldError(form.controls.projectId, 'Project'); as message) {
+          <span class="field-error">{{ message }}</span>
+        }
+      </div>
+    }
+    <div class="field">
+      <label for="taskTitle">Title</label>
+      <input id="taskTitle" class="control" formControlName="title" />
+      @if (fieldError(form.controls.title, 'Title'); as message) {
+        <span class="field-error">{{ message }}</span>
+      }
+    </div>
+    <div class="field">
+      <label for="taskDescription">Description (optional)</label>
+      <textarea id="taskDescription" class="control" rows="4" formControlName="description"></textarea>
+      @if (fieldError(form.controls.description, 'Description'); as message) {
+        <span class="field-error">{{ message }}</span>
+      }
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="taskPriority">Priority</label>
+        <select id="taskPriority" class="control" formControlName="priority">
+          @for (priority of priorities; track priority) {
+            <option [ngValue]="priority">{{ priorityLabels[priority] }}</option>
+          }
+        </select>
+      </div>
+      @if (task()) {
+        <div class="field">
+          <label for="taskStatus">Status</label>
+          <select id="taskStatus" class="control" formControlName="status">
+            @for (status of statuses; track status) {
+              <option [ngValue]="status">{{ statusLabels[status] }}</option>
+            }
+          </select>
+        </div>
+      }
+    </div>
+    <div class="form-actions">
+      <button type="button" class="btn" (click)="close()">Cancel</button>
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'Saving…' : 'Save task' }}
+      </button>
+    </div>
+  </form>
+</app-modal>

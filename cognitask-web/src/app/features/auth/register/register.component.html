@@ -1,0 +1,57 @@
+<div class="auth-page">
+  <div class="card auth-card">
+    <h1>Create your account</h1>
+    <p class="muted intro">Start organising your work with Cognitask.</p>
+
+    @if (error(); as message) {
+      <app-alert [message]="message" />
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <div class="name-row">
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" class="control" formControlName="firstName" autocomplete="given-name" />
+          @if (fieldError(form.controls.firstName, 'First name'); as message) {
+            <span class="field-error">{{ message }}</span>
+          }
+        </div>
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" class="control" formControlName="lastName" autocomplete="family-name" />
+          @if (fieldError(form.controls.lastName, 'Last name'); as message) {
+            <span class="field-error">{{ message }}</span>
+          }
+        </div>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" type="email" class="control" formControlName="email" autocomplete="email" />
+        @if (fieldError(form.controls.email, 'Email'); as message) {
+          <span class="field-error">{{ message }}</span>
+        }
+      </div>
+      <div class="field">
+        <label for="password">Password (8 characters or more)</label>
+        <input id="password" type="password" class="control" formControlName="password" autocomplete="new-password" />
+        @if (fieldError(form.controls.password, 'Password'); as message) {
+          <span class="field-error">{{ message }}</span>
+        }
+      </div>
+      <div class="field">
+        <label for="confirmPassword">Confirm password</label>
+        <input id="confirmPassword" type="password" class="control" formControlName="confirmPassword" autocomplete="new-password" />
+        @if (fieldError(form.controls.confirmPassword, 'Confirmation'); as message) {
+          <span class="field-error">{{ message }}</span>
+        } @else if (form.hasError('mismatch') && form.controls.confirmPassword.touched) {
+          <span class="field-error">Passwords do not match.</span>
+        }
+      </div>
+      <button type="submit" class="btn btn-primary submit" [disabled]="submitting()">
+        {{ submitting() ? 'Creating account…' : 'Create account' }}
+      </button>
+    </form>
+
+    <p class="switch">Already registered? <a routerLink="/login">Sign in</a></p>
+  </div>
+</div>

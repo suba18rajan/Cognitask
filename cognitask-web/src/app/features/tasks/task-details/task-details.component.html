@@ -1,0 +1,20 @@
+<app-modal heading="Task details" (closed)="closed.emit()">
+  @if (error(); as message) {
+    <app-alert [message]="message" />
+  } @else {
+    @if (task(); as current) {
+      <div class="details">
+        <h3>{{ current.title }}</h3>
+        <div class="badges">
+          <span [class]="'badge status-' + current.status">{{ statusLabels[current.status] }}</span>
+          <span [class]="'badge priority-' + current.priority">{{ priorityLabels[current.priority] }} priority</span>
+        </div>
+        <p class="description">{{ current.description || 'No description' }}</p>
+        <p class="muted">Created {{ current.createdAt | utcDate | date: 'medium' }}</p>
+        <p class="muted">Updated {{ current.updatedAt | utcDate | date: 'medium' }}</p>
+      </div>
+    } @else {
+      <app-spinner label="Loading task…" />
+    }
+  }
+</app-modal>

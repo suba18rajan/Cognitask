@@ -1,0 +1,10 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px 16px;
+  text-align: center;
+  border: 1px dashed #cbd0dd;
+  border-radius: var(--radius);
+}

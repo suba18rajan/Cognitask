@@ -1,0 +1,18 @@
+.stat {
+  display: flex;
+  flex-direction: column;
+  border-top: 3px solid var(--primary);
+}
+
+.stat.success {
+  border-top-color: var(--success);
+}
+
+.stat.warning {
+  border-top-color: #d98a1c;
+}
+
+strong {
+  font-size: 2rem;
+  line-height: 1.3;
+}
